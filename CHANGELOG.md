@@ -2,6 +2,36 @@
 
 All notable changes to Keylight are documented in this file.
 
+## [0.12.2] - 2026-12-25 — two of your apps on one Mac keep their own license
+
+A bug-fix release. Upgrade if you ship more than one app from the same Keylight
+account.
+
+### Fixed
+
+- **Two apps from the same account no longer overwrite each other's saved
+  license.** The encrypted license file was stored once per account
+  (`<Application Support>/.keylight/<tenantId>/.kl`) but sealed with a key
+  specific to each product. On a Mac with two of your apps installed, each app
+  read the other's file as empty and replaced it with its own, so whichever app
+  was relaunched after the other had written came back unlicensed, or on a
+  fresh trial, and the customer had to activate again. The file is now stored
+  per product: `.keylight/<tenantId>/<productId>/.kl`. Sandboxed apps were not
+  affected, since each has its own container.
+
+### Migration notes
+
+- **Nothing to change in your code.** On its first launch with 0.12.2 an app
+  moves its own license out of the old shared file when it can read it, so
+  customers stay activated.
+- **You can update your apps one at a time.** A shared file that belongs to
+  another of your apps is left untouched and is never written again.
+- **An install that already lost its license to this bug needs one more
+  activation.** If the key's seats are full because the Mac came back as a new
+  device, free the old device from the dashboard or the customer portal.
+- **If you pass a custom `FileStoragePolicy`**, the license file now lives one
+  folder deeper, in `<subdir>/<productId>/`.
+
 ## [0.12.1] - 2026-09-07 — `requireSignedConfig` actually reaches the factory
 
 A bug-fix release. 0.12.0 shipped signed-settings verification, but

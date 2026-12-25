@@ -16,8 +16,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "KeylightSDK",
-            url: "https://github.com/keylight-dev/keylight-binaries/releases/download/0.12.1/KeylightSDK.xcframework.zip",
-            checksum: "9a8009ac76f171d44ffa46e722a5807d0fab9ef349592a0cac1c6a6c7b48f3a3"
+            url: "https://github.com/keylight-dev/keylight-binaries/releases/download/0.12.2/KeylightSDK.xcframework.zip",
+            checksum: "3a03c12b482e8a34e6c35cb079da4cb1b085d1eb4ce311d73d7ac9212143262f"
         ),
     ]
 )
